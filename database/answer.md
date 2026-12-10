@@ -46,3 +46,15 @@ FROM courses c
 LEFT JOIN enrollments e
     ON c.id = e.course_id
 WHERE e.course_id IS NULL;
+
+
+// Q2 
+
+SELECT
+    c.id,
+    c.title,
+    COUNT(e.student_id) AS enrollment_count
+FROM courses c
+LEFT JOIN enrollments e
+    ON c.id = e.course_id
+GROUP BY c.id, c.title;
